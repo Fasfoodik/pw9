@@ -1,58 +1,114 @@
-//matrixfunc.c
 #include <stdio.h>
 #include "matrixfunc.h"
 
-// Функция 3: Индексы (строка и столбец) максимального элемента
-void f1(int *mat, size_t strocki, size_t stolb) {
-    int max = *mat;
-    size_t max_strocki = 0;
-    size_t max_stolb = 0;
-
-    for (size_t i = 0; i < strocki; i++) {
-        for (size_t j = 0; j < stolb; j++) {
-            if (*(mat + i * stolb + j) > max) {
-                max = *(mat + i * stolb + j);
-                max_strocki = i;
-                max_stolb = j;
-            }
-        }
-    }
-    printf("Строка: %zu Столбец: %zu значение: %d)\n", max_strocki, max_stolb, max);
+// Размер
+void razmer(int *strocki, int *stolb) {
+    printf("Введите размер матрицы\n");
+    printf("Кол-во строк: ");
+    scanf("%d", strocki);
+    printf("Кол-во столбцов: ");
+    scanf("%d", stolb);
 }
 
-// Функция 16: Сумма элементов ниже заданного k
-int f2(int *mat, size_t strocki, size_t stolb, int k) {
-    int sum = 0;
+// Заполнение
+void zapolnenie(int strocki, int stolb, int matrix[][MAXSIZE]) {
+    int i = 0;
+    int j = 0;
 
-    for (size_t i = 0; i < strocki; i++) {
-        for (size_t j = 0; j < stolb; j++) {
-            if (*(mat + i * stolb + j) < k) {
-                sum += *(mat + i * stolb + j);
-            }
+    while (i < strocki) {
+        j = 0;
+        while (j < stolb) {
+            printf("Введите элемент [%d][%d]: ", i, j);
+            scanf("%d", &matrix[i][j]);
+            j++;
         }
+        i++;
     }
-    return sum;
+}
+
+// Представление
+void pokaz(int strocki, int stolb, int matrix[][MAXSIZE]) {
+    int i = 0;
+    int j = 0;
+
+    printf("\nЗначения матрицы:\n");
+    while (i < strocki) {
+        j = 0;
+        while (j < stolb) {
+            printf("%4d", matrix[i][j]);
+            j++;
+        }
+        printf("\n");
+        i++;
+    }
+
+    i = 0;
+    printf("\nАдреса элементов матрицы:\n");
+    while (i < strocki) {
+        j = 0;
+        while (j < stolb) {
+            printf("%p ", (void *)&matrix[i][j]);
+            j++;
+        }
+        printf("\n");
+        i++;
+    }
+}
+
+// Функция 3: Поиск индексов максимального элемента
+int max_mat(int *matemp, size_t strocki1, size_t stolb1, size_t *maxstr, size_t *maxstlb) {
+    size_t i = 0, j = 0;
+    int max = *matemp;
+    *maxstr = 0;
+    *maxstlb = 0;
+
+    while (i < strocki1) {
+        j = 0;
+        while (j < stolb1) {
+            if (*(matemp + i * MAXSIZE + j) > max) {
+                max = *(matemp + i * MAXSIZE + j);
+                *maxstr = i;
+                *maxstlb = j;
+            }
+            j++;
+        }
+        i++;
+    }
+    return 0;
+}
+
+// Функция 16: Сумма элементов, значения которых ниже k
+int sum_mat(int *matemp, size_t strocki1, size_t stolb1, int k, long long *sum) {
+    size_t i = 0, j = 0;
+    *sum = 0;
+
+    while (i < strocki1) {
+        j = 0;
+        while (j < stolb1) {
+            if (*(matemp + i * MAXSIZE + j) < k) {
+                *sum += *(matemp + i * MAXSIZE + j);
+            }
+            j++;
+        }
+        i++;
+    }
+    return 0;
 }
 
 // Функция 25: Сумма элементов главной диагонали
-int f3(int *mat, size_t strocki, size_t stolb) {
-    int sum = 0;
+int diag_mat(int *matemp, size_t strocki1, size_t stolb1, long long *sum) {
+    size_t i = 0, j = 0;
+    *sum = 0;
 
-    for (size_t i = 0; i < strocki; i++) {
-        for (size_t j = 0; j < stolb; j++) {
+    while (i < strocki1) {
+        j = 0;
+        while (j < stolb1) {
             if (i == j) {
-                sum += *(mat + i * stolb + j);
+                *sum += *(matemp + i * MAXSIZE + j);
             }
+            j++;
         }
+        i++;
     }
-    return sum;
-}
-// с вывод
-void print_mat(int *mat, size_t strocki, size_t stolb) {
-    for (size_t i = 0; i < strocki; i++) {
-        for (size_t j = 0; j < stolb; j++) {
-            printf("%d (%p)\t", *(mat + i * stolb + j), mat + i * stolb + j);
-        }
-        printf("\n");
-    }
+    return 0;
 }
